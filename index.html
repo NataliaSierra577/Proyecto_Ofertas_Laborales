@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Ofertas Laborales</title>
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+    <h1>Ofertas Laborales</h1>
+    <form action="" id="ofertaLab">
+        <h2>Registro Oferta</h2>
+        <input type="text" id="empresa" placeholder="Empresa">
+        <input type="number" id="salario" placeholder="Salario">
+        <input type="text" id="cargo" placeholder="Cargo">
+        <select id="modalidad">
+            <option>Remoto</option>
+            <option>Híbrido</option>
+            <option>Presencial</option>
+        </select>
+        <input type="number" id="tiempo_experiencia" placeholder="Años de experiencia">
+        <input type="text" id="ciudad" placeholder="Ciudad">
+        <select id="nivel">
+            <option>Junior</option>
+            <option>SemiSenior</option>
+            <option>Senior</option>
+        </select>
+        <input type="text" id="idioma_requerido" placeholder="Idioma requerido">
+        <textarea id="detalles" placeholder="Detalles">
+        </textarea>
+        <input type="url" id="enlace" placeholder="Enlace de la oferta">
+        <input type="text" id="tecnologias" placeholder="Tecnologías (separadas por coma)">
+ 
+        <button type="submit">Guardar Oferta</button>
+ 
+    </form>
+ 
+    <script>
+        document.getElementById("ofertaLab").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const oferta = {
+        empresa: document.getElementById("empresa").value,
+        salario: Number(document.getElementById("salario").value),
+        cargo: document.getElementById("cargo").value,
+        modalidad: document.getElementById("modalidad").value,
+        tiempo_experiencia: Number(document.getElementById("tiempo_experiencia").value),
+        ciudad: document.getElementById("ciudad").value,
+        nivel: document.getElementById("nivel").value,
+        idioma_requerido: document.getElementById("idioma_requerido").value,
+        detalles: document.getElementById("detalles").value,
+        enlace: document.getElementById("enlace").value,
+        tecnologias: document.getElementById("tecnologias").value.split(",").map(t => t.trim())
+    };
+
+    const respuesta = await fetch("http://localhost:3000/guardar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(oferta)
+    });
+
+    const resultado = await respuesta.json();
+    alert(resultado.mensaje);
+});
+    </script>
+ 
+</body>
+
+</html>
+
